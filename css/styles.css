@@ -1,4 +1,5 @@
 :root {
+  --font: "Outfit", "Be Vietnam Pro", sans-serif;
   --bg-light: #fff8e6;
   --bg-dark: #0d1b2a;
   --tx-light: #0d1b2a;
@@ -27,11 +28,16 @@
   --green: #42b9bc;
 }
 
+/* Outfit không có chữ có dấu tiếng Việt, nên bản tiếng Việt dùng font có đủ dấu */
+:root[lang="vi"] {
+  --font: "Be Vietnam Pro", sans-serif;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--font);
   scroll-behavior: smooth;
 }
 
@@ -457,7 +463,8 @@ nav ul li:hover a::before {
   transition: transform 0.2s;
 }
 
-.rpanel-btn.pop > i {
+.rpanel-btn.pop > i,
+.rpanel-btn.pop > span {
   animation: icon-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -609,6 +616,7 @@ section {
 }
 
 .about-table a {
+  overflow-wrap: anywhere;
   color: var(--text);
   text-decoration: none;
 }
@@ -773,7 +781,7 @@ section {
   align-items: center;
   justify-content: center;
   transition: 0.25s;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--font);
 }
 
 .page-btn:hover,
@@ -1180,7 +1188,7 @@ section {
   color: var(--text);
   font-size: var(--p);
   transition: 0.25s;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--font);
 }
 
 .contact-form #cf-email,
@@ -1275,7 +1283,8 @@ section {
 
   .reveal.in,
   .section-header.in .accent-line,
-  .rpanel-btn.pop > i {
+  .rpanel-btn.pop > i,
+  .rpanel-btn.pop > span {
     animation: none;
   }
 }
@@ -1332,7 +1341,7 @@ section {
   }
 
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .skill-grid {

@@ -146,7 +146,7 @@ const PROJECTS = [
   {
     name: "Finance Tracker V2 (In Progress)",
     overview:
-      "Ứng dụng quản lý tài chính cá nhân và gia đình: ví, khoản nợ, mục tiêu, nhắc việc, đồ dùng trong nhà và theo dõi giá. Video và ảnh demo dùng dữ liệu mẫu.",
+      "Personal and family finance app covering wallets, debts, goals, reminders, household items and price tracking. The demo video and screenshots use sample data.",
     system: "Monolithic",
     role: "Solo project",
     date: "06/2026 — ongoing",
@@ -163,34 +163,34 @@ const PROJECTS = [
       "GitHub Actions",
     ],
     features: [
-      "Nhập nhanh bằng AI: gõ \"cà phê 85k\" để điền sẵn giao dịch (Gemini API, đang hoàn thiện)",
-      "Mục tiêu theo danh mục, ghim lên trang chủ, biểu đồ vòng tròn hoặc con lười leo cây",
-      "Phân tích thu chi theo ngày, tháng, danh mục bằng Recharts",
-      "Nhắc việc định kỳ: tiền nhà, hóa đơn, trả nợ, bảo hiểm",
-      "Quản lý đồ dùng gia đình theo nhóm, cảnh báo hết hạn và cần mua thêm",
-      "Theo dõi giá sản phẩm, so với mức thấp nhất 90 ngày",
-      "Gói Free/Plus/Premium, tích hợp thanh toán PayOS với webhook xác minh chữ ký",
-      "Giao diện Bento 5 theme, sáng/tối, song ngữ Việt/Anh",
-      "Kiểm thử: JUnit 5 (BE) · Vitest (FE), chạy CI bằng GitHub Actions",
+      "AI quick entry: type a short note such as \"cà phê 85k\" to pre-fill a transaction (Gemini API, in progress)",
+      "Category-based goals, pinned to the home page, shown as a progress ring or a climbing sloth",
+      "Income and spending analytics by day, month and category with Recharts",
+      "Recurring reminders for rent, bills, debt payments and insurance",
+      "Household items organized in groups, with expiry and restock alerts",
+      "Product price tracking compared with the 90-day low",
+      "Free/Plus/Premium plans with PayOS payments and signature-verified webhooks",
+      "Bento interface with 5 themes, light/dark mode, Vietnamese and English",
+      "Testing: JUnit 5 (BE) · Vitest (FE), run by GitHub Actions CI",
     ],
     img: "./images/finance-tracker/dashboard.webp",
     video: "./videos/finance-tracker-demo.webm",
     gallery: [
-      { src: "./images/finance-tracker/dashboard.webp", alt: "Trang chủ" },
-      { src: "./images/finance-tracker/ai-quick-entry.webp", alt: "Nhập nhanh bằng AI" },
-      { src: "./images/finance-tracker/analytics.webp", alt: "Phân tích" },
-      { src: "./images/finance-tracker/goals.webp", alt: "Mục tiêu" },
-      { src: "./images/finance-tracker/household.webp", alt: "Đồ dùng gia đình" },
-      { src: "./images/finance-tracker/price-tracker.webp", alt: "Theo dõi giá" },
-      { src: "./images/finance-tracker/reminders.webp", alt: "Nhắc việc" },
-      { src: "./images/finance-tracker/dark-mode.webp", alt: "Chế độ tối" },
+      { src: "./images/finance-tracker/dashboard.webp", alt: "Dashboard" },
+      { src: "./images/finance-tracker/ai-quick-entry.webp", alt: "AI quick entry" },
+      { src: "./images/finance-tracker/analytics.webp", alt: "Analytics" },
+      { src: "./images/finance-tracker/goals.webp", alt: "Goals" },
+      { src: "./images/finance-tracker/household.webp", alt: "Household items" },
+      { src: "./images/finance-tracker/price-tracker.webp", alt: "Price tracker" },
+      { src: "./images/finance-tracker/reminders.webp", alt: "Reminders" },
+      { src: "./images/finance-tracker/dark-mode.webp", alt: "Dark mode" },
     ],
     code: "https://github.com/diepAu13122001/finance-tracker",
   },
   {
     name: "Finance Tracker SaaS",
     overview:
-      "Ứng dụng quản lý tài chính cá nhân với hệ thống 3 gói (Free/Plus/Premium), biểu đồ thu chi và plan gating bằng Spring AOP.",
+      "Personal finance app with 3 plans (Free/Plus/Premium), income and spending charts, and plan gating with Spring AOP.",
     system: "Monolithic",
     role: "Solo project",
     date: "03/2026 - 05/2026",
@@ -205,10 +205,10 @@ const PROJECTS = [
       "JWT",
     ],
     features: [
-      "JWT auth với planId nhúng trong token — không query DB mỗi request",
-      "3 gói Free/Plus/Premium: @RequiresPlan AOP (BE) + PlanGate component (FE)",
-      "CRUD giao dịch + giới hạn 50/tháng cho Free, thực thi tầng Service",
-      "Summary & chart API: filter tháng/quý/năm + Recharts visualization",
+      "JWT auth with planId embedded in the token — no DB query per request",
+      "3 plans (Free/Plus/Premium): @RequiresPlan AOP (BE) + PlanGate component (FE)",
+      "Transaction CRUD with a 50/month limit on Free, enforced in the service layer",
+      "Summary and chart API: filter by month/quarter/year, visualized with Recharts",
       "CI/CD: GitHub Actions → Railway (BE) + Vercel (FE)",
       "Unit tests: JUnit 5 + Mockito (BE) · Vitest (FE)",
     ],
@@ -220,7 +220,7 @@ const PROJECTS = [
   {
     name: "Personal Portfolio Macaron",
     overview:
-      "Web portfolio giới thiệu bản thân, kỹ năng và dự án — xây dựng bằng Spring Boot + Thymeleaf.",
+      "Portfolio site introducing myself, my skills and projects — built with Spring Boot + Thymeleaf.",
     system: "Monolithic",
     role: "Solo project",
     date: "2024",
@@ -235,9 +235,9 @@ const PROJECTS = [
     features: [
       "Responsive design: desktop + mobile",
       "Dark / Light mode + accent color picker",
-      "Popup chi tiết dự án với carousel ảnh",
-      "Contact form tích hợp Web3Forms",
-      "Deploy trên Render",
+      "Project detail popup with image carousel",
+      "Contact form integrated with Web3Forms",
+      "Deployed on Render",
     ],
     img: "./images/profile_macaron.png",
     demo: "https://diepau13122001.github.io/Portfolio-macarons",
@@ -246,16 +246,16 @@ const PROJECTS = [
   {
     name: "Workout Tracker",
     overview:
-      "App theo dõi tập luyện gợi ý video YouTube phù hợp với mục tiêu giảm cân / tăng cơ.",
+      "Workout tracker that suggests YouTube videos suited to weight-loss or muscle-gain goals.",
     system: "Monolithic",
     role: "Solo project",
     date: "2024",
     skills: ["HTML", "CSS", "JavaScript", "YouTube API", "Bootstrap"],
     features: [
-      "Tạo danh sách bài tập cá nhân hoá theo mục tiêu",
-      "Tích hợp YouTube Data API để load video workout",
-      "Lưu thông tin và tiến trình vào localStorage",
-      "Thuật toán tìm kiếm và sắp xếp bài tập",
+      "Builds personalized workout lists based on goals",
+      "Loads workout videos through the YouTube Data API",
+      "Saves profile and progress to localStorage",
+      "Exercise search and sorting algorithms",
     ],
     img: "./images/workout.png",
     demo: "https://diepAu13122001.github.io/Workout_Web",
@@ -289,15 +289,15 @@ function renderPage(page) {
     card.className = "project-card";
     card.innerHTML = `
       <div class="card-img-wrap">
-        <img class="card-img" src="${proj.img}" alt="${proj.name}" loading="lazy"/>
+        <img class="card-img" src="${proj.img}" alt="${t(proj.name)}" loading="lazy"/>
         <div class="card-tags">${proj.skills
           .slice(0, 4)
           .map((s) => `<div class="tag">${s}</div>`)
           .join("")}</div>
       </div>
       <div class="card-info">
-        <div class="card-name">${proj.name}</div>
-        <div class="card-desc">${proj.overview}</div>
+        <div class="card-name">${t(proj.name)}</div>
+        <div class="card-desc">${t(proj.overview)}</div>
       </div>`;
     card.addEventListener("click", () => openPopup(proj));
     listEl.appendChild(card);
@@ -333,7 +333,7 @@ function showMedia(item, thumb) {
   popupImg.classList.toggle("hide", !!item.video);
   if (!item.video) {
     popupImg.src = item.src;
-    popupImg.alt = item.alt;
+    popupImg.alt = t(item.alt);
   }
   popupThumbs
     .querySelectorAll("button")
@@ -343,7 +343,7 @@ function showMedia(item, thumb) {
 /* Dự án có video/nhiều ảnh thì hiện dải thumbnail, còn lại chỉ hiện một ảnh */
 function renderMedia(proj) {
   const items = [
-    ...(proj.video ? [{ video: true, src: proj.img, alt: "Video demo" }] : []),
+    ...(proj.video ? [{ video: true, src: proj.img, alt: "Demo Video" }] : []),
     ...(proj.gallery || [{ src: proj.img, alt: proj.name }]),
   ];
   const hasGallery = items.length > 1;
@@ -359,8 +359,8 @@ function renderMedia(proj) {
   items.forEach((item) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.title = item.alt;
-    b.setAttribute("aria-label", item.alt);
+    b.title = t(item.alt);
+    b.setAttribute("aria-label", t(item.alt));
     b.innerHTML = `<img src="${item.src}" alt="" loading="lazy"/>${item.video ? '<i class="fa fa-play"></i>' : ""}`;
     b.addEventListener("click", () => showMedia(item, b));
     popupThumbs.appendChild(b);
@@ -370,22 +370,22 @@ function renderMedia(proj) {
 
 function openPopup(proj) {
   renderMedia(proj);
-  document.getElementById("popup-title").textContent = proj.name;
-  document.getElementById("popup-date").textContent = proj.date;
-  document.getElementById("popup-overview").textContent = proj.overview;
-  document.getElementById("popup-system").textContent = proj.system;
-  document.getElementById("popup-role").textContent = proj.role;
+  document.getElementById("popup-title").textContent = t(proj.name);
+  document.getElementById("popup-date").textContent = t(proj.date);
+  document.getElementById("popup-overview").textContent = t(proj.overview);
+  document.getElementById("popup-system").textContent = t(proj.system);
+  document.getElementById("popup-role").textContent = t(proj.role);
   document.getElementById("popup-skills").innerHTML = proj.skills
     .map((s) => `<div class="tag">${s}</div>`)
     .join("");
   document.getElementById("popup-features").innerHTML = proj.features
-    .map((f) => `<li>${f}</li>`)
+    .map((f) => `<li>${t(f)}</li>`)
     .join("");
   const demoLink = document.getElementById("popup-demo");
   demoLink.style.display = proj.demo ? "inline-flex" : "none";
   if (proj.demo) demoLink.href = proj.demo;
   document.getElementById("popup-demo-label").textContent =
-    proj.demoLabel || "Live Demo";
+    t(proj.demoLabel || "Live Demo");
   document.getElementById("popup-code").href = proj.code;
   overlay.classList.remove("hide");
   document.body.style.overflow = "hidden";
@@ -402,3 +402,8 @@ overlay.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closePopup();
 });
+
+/* CONTACT: chỉ báo khi form hợp lệ và thật sự được gửi */
+document
+  .querySelector(".contact-form")
+  .addEventListener("submit", () => alert(t("Sending your message...")));

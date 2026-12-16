@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;0,900;1,400&family=JetBrains+Mono:wght@400;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
   <link rel="stylesheet" href="./css/styles.css" />
@@ -103,12 +103,8 @@
   <!-- RIGHT PANEL -->
   <div id="right-panel">
     <div class="rpanel-btn" id="menu-toggle" role="button" tabindex="0" aria-label="Menu"><i class="fa-solid fa-bars"></i></div>
-    <div class="rpanel-btn" id="lang-btn">
+    <div class="rpanel-btn" id="lang-btn" role="button" tabindex="0">
       <span id="lang-text">VN</span>
-      <div id="lang-options" style="display:none; position:absolute; bottom:-80px; right:0; background:var(--color-background-primary); border:0.5px solid var(--color-border-tertiary); border-radius:8px; padding:8px; min-width:80px;">
-        <button class="lang-opt" data-lang="vi" style="display:block; width:100%; padding:8px 12px; border:none; background:transparent; cursor:pointer; text-align:left; font-size:14px; margin:4px 0; border-radius:4px;" onmouseover="this.style.background='var(--color-background-secondary)'" onmouseout="this.style.background='transparent'">Tiếng Việt</button>
-        <button class="lang-opt" data-lang="en" style="display:block; width:100%; padding:8px 12px; border:none; background:transparent; cursor:pointer; text-align:left; font-size:14px; margin:4px 0; border-radius:4px;" onmouseover="this.style.background='var(--color-background-secondary)'" onmouseout="this.style.background='transparent'">English</button>
-      </div>
     </div>
     <div class="rpanel-btn" id="mode-btn" role="button" tabindex="0" aria-label="Toggle dark mode">
       <i class="fa-solid fa-sun" id="sun"></i>
@@ -236,7 +232,7 @@
               alt="Spring" />Spring Boot 3</div>
           <div class="skill-item"><img
               src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
-              alt="React" />React 18</div>
+              alt="React" />React 19</div>
           <div class="skill-item"><img
               src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg"
               alt="Firebase" />Firebase</div>
@@ -359,12 +355,13 @@
         <input type="tel" name="phone" placeholder="Phone" />
         <input type="text" name="subject" placeholder="Subject" />
         <textarea name="message" placeholder="Message..." required></textarea>
-        <button type="submit" class="btn" onclick="alert('Bạn đã gửi mail thành công!')">Send message →</button>
+        <button type="submit" class="btn">Send message →</button>
       </form>
     </section>
 
   </main>
 
+  <script src="./js/i18n.js"></script>
   <script src="./js/scripts.js"></script>
 </body>
 
