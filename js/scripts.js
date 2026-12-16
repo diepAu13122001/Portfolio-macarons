@@ -3,14 +3,64 @@ window.addEventListener("load", () => {
   setTimeout(() => {
     const l = document.getElementById("loader");
     l.style.opacity = "0";
+    startReveal();
     setTimeout(() => (l.style.display = "none"), 500);
   }, 1400);
+});
+
+/* HIỆU ỨNG KHI LƯỚT: phần tử hiện dần khi vào khung nhìn, chạy lại khi lướt qua lần nữa */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) target.classList.add("in");
+    // Đang chạy hiệu ứng thì giữ nguyên, tránh nhấp nháy khi phần tử nằm ngay mép màn hình
+    else if (!target.getAnimations().length) target.classList.remove("in");
+  });
+});
+let revealStarted = false;
+function addReveal(selector, effect) {
+  document.querySelectorAll(selector).forEach((el) => {
+    el.classList.add("reveal");
+    if (effect) el.classList.add(effect);
+    el.style.setProperty("--i", [...el.parentElement.children].indexOf(el));
+    if (revealStarted) revealObserver.observe(el);
+  });
+}
+function startReveal() {
+  revealStarted = true;
+  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+}
+addReveal(".section-header");
+addReveal(".about-grid > :first-child, .resume-col:first-child > *", "from-left");
+addReveal(".about-grid > :last-child, .resume-col:last-child > *", "from-right");
+addReveal(".skill-col > *, .contact-form > *, .pagination");
+
+/* Nút bên phải dùng được bằng bàn phím (Enter/Space) */
+document
+  .querySelectorAll('#right-panel [role="button"]')
+  .forEach((el) =>
+    el.addEventListener("keydown", (e) => {
+      if (e.target !== el || (e.key !== "Enter" && e.key !== " ")) return;
+      e.preventDefault();
+      el.click();
+    }),
+  );
+
+/* Bảng màu: chạm để mở/đóng (màn cảm ứng không có hover) */
+const colorPicker = document.getElementById("color-picker");
+colorPicker.addEventListener("click", (e) => {
+  if (!e.target.closest("#color-options")) colorPicker.classList.toggle("open");
+});
+document.addEventListener("click", (e) => {
+  if (!colorPicker.contains(e.target)) colorPicker.classList.remove("open");
 });
 
 /* THEME */
 const savedMode = localStorage.getItem("mode") || "light";
 document.body.className = savedMode;
-document.getElementById("mode-btn").addEventListener("click", () => {
+const modeBtn = document.getElementById("mode-btn");
+modeBtn.addEventListener("animationend", () => modeBtn.classList.remove("pop"));
+modeBtn.addEventListener("click", () => {
+  modeBtn.classList.add("pop");
   const next = document.body.classList.contains("light") ? "dark" : "light";
   document.body.className = next;
   localStorage.setItem("mode", next);
@@ -252,6 +302,7 @@ function renderPage(page) {
     card.addEventListener("click", () => openPopup(proj));
     listEl.appendChild(card);
   });
+  addReveal("#project-list > .project-card", "zoom");
   prevBtn.disabled = page === 0;
   nextBtn.disabled = page === totalPages - 1;
   const start = page * PER_PAGE;

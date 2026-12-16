@@ -102,7 +102,7 @@
 
   <!-- RIGHT PANEL -->
   <div id="right-panel">
-    <div class="rpanel-btn" id="menu-toggle"><i class="fa-solid fa-bars"></i></div>
+    <div class="rpanel-btn" id="menu-toggle" role="button" tabindex="0" aria-label="Menu"><i class="fa-solid fa-bars"></i></div>
     <div class="rpanel-btn" id="lang-btn">
       <span id="lang-text">VN</span>
       <div id="lang-options" style="display:none; position:absolute; bottom:-80px; right:0; background:var(--color-background-primary); border:0.5px solid var(--color-border-tertiary); border-radius:8px; padding:8px; min-width:80px;">
@@ -110,17 +110,17 @@
         <button class="lang-opt" data-lang="en" style="display:block; width:100%; padding:8px 12px; border:none; background:transparent; cursor:pointer; text-align:left; font-size:14px; margin:4px 0; border-radius:4px;" onmouseover="this.style.background='var(--color-background-secondary)'" onmouseout="this.style.background='transparent'">English</button>
       </div>
     </div>
-    <div class="rpanel-btn" id="mode-btn">
+    <div class="rpanel-btn" id="mode-btn" role="button" tabindex="0" aria-label="Toggle dark mode">
       <i class="fa-solid fa-sun" id="sun"></i>
       <i class="fa-solid fa-moon" id="moon"></i>
     </div>
-    <div class="rpanel-btn" id="color-picker">
+    <div class="rpanel-btn" id="color-picker" role="button" tabindex="0" aria-label="Accent color">
       <i class="fa-solid fa-palette"></i>
       <div id="color-options">
-        <div class="color-dot active" data-color="orange" style="background:#82b01e;"></div>
-        <div class="color-dot" data-color="pink" style="background:#ff748b;"></div>
-        <div class="color-dot" data-color="purple" style="background:#b267e0;"></div>
-        <div class="color-dot" data-color="green" style="background:#42b9bc;"></div>
+        <div class="color-dot active" data-color="orange" role="button" tabindex="0" aria-label="orange" style="background:#82b01e;"></div>
+        <div class="color-dot" data-color="pink" role="button" tabindex="0" aria-label="pink" style="background:#ff748b;"></div>
+        <div class="color-dot" data-color="purple" role="button" tabindex="0" aria-label="purple" style="background:#b267e0;"></div>
+        <div class="color-dot" data-color="green" role="button" tabindex="0" aria-label="green" style="background:#42b9bc;"></div>
       </div>
     </div>
   </div>
