@@ -30,7 +30,13 @@
   <!-- POPUP -->
   <div id="popup-overlay" class="hide">
     <div id="popup-box">
-      <div id="popup-left"><img id="popup-img" src="" alt="" /></div>
+      <div id="popup-left">
+        <div id="popup-stage">
+          <img id="popup-img" src="" alt="" />
+          <video id="popup-video" class="hide" controls playsinline preload="none"></video>
+        </div>
+        <div id="popup-thumbs" class="hide"></div>
+      </div>
       <div id="popup-right">
         <button id="popup-close"><i class="fa fa-times"></i></button>
         <div id="popup-title">—</div>
@@ -59,7 +65,7 @@
         </div>
         <div class="popup-links">
           <a id="popup-demo" href="#" target="_blank" class="popup-link primary"><i class="fa fa-external-link-alt"></i>
-            Live Demo</a>
+            <span id="popup-demo-label">Live Demo</span></a>
           <a id="popup-code" href="#" target="_blank" class="popup-link outline"><i class="fa-brands fa-github"></i>
             Source Code</a>
         </div>
@@ -87,6 +93,7 @@
       <div class="slabel">Find me on</div>
       <div class="icons">
         <a href="https://github.com/diepAu13122001" target="_blank"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/diepau13122001/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
         <a href="mailto:diepau1312@gmail.com"><i class="fa-solid fa-envelope"></i></a>
         <a href="tel:+84764699015"><i class="fa-solid fa-phone"></i></a>
       </div>
@@ -161,8 +168,12 @@
               <td class="p"><a href="tel:+84764699015">+84 764 699 015</a></td>
             </tr>
             <tr>
+              <th>LinkedIn</th>
+              <td class="p"><a href="https://www.linkedin.com/in/diepau13122001/" target="_blank" rel="noopener">linkedin.com/in/diepau13122001</a></td>
+            </tr>
+            <tr>
               <th>Lang</th>
-              <td class="p">Vietnamese, English</td>
+              <td class="p">Vietnamese, English (TOEIC 780)</td>
             </tr>
             <tr>
               <th>Favs</th>
@@ -302,6 +313,13 @@
             <div class="resume-sub">B.Sc. Information Technology — GPA 2.87/4.0</div>
             <div class="resume-desc">Data Structures, Algorithms, Computer Networks, Database Systems, Software
               Engineering, Operating Systems</div>
+          </div>
+          <h3><i class="fa-solid fa-certificate"></i> Certification</h3>
+          <div class="resume-card">
+            <div class="resume-dot"></div>
+            <div class="resume-time">12/2026</div>
+            <div class="resume-title">TOEIC Listening &amp; Reading — 780/990</div>
+            <div class="resume-sub">IIG Vietnam, Ho Chi Minh City</div>
           </div>
         </div>
         <div class="resume-col">

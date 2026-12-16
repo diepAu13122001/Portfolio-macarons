@@ -94,6 +94,50 @@ navItems.forEach((li) => {
 /* ── PROJECTS DATA ── */
 const PROJECTS = [
   {
+    name: "Finance Tracker V2 (In Progress)",
+    overview:
+      "Ứng dụng quản lý tài chính cá nhân và gia đình: ví, khoản nợ, mục tiêu, nhắc việc, đồ dùng trong nhà và theo dõi giá. Video và ảnh demo dùng dữ liệu mẫu.",
+    system: "Monolithic",
+    role: "Solo project",
+    date: "06/2026 — ongoing",
+    skills: [
+      "React 19",
+      "TypeScript",
+      "Spring Boot 3",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Gemini API",
+      "PayOS",
+      "Docker",
+      "GitHub Actions",
+    ],
+    features: [
+      "Nhập nhanh bằng AI: gõ \"cà phê 85k\" để điền sẵn giao dịch (Gemini API, đang hoàn thiện)",
+      "Mục tiêu theo danh mục, ghim lên trang chủ, biểu đồ vòng tròn hoặc con lười leo cây",
+      "Phân tích thu chi theo ngày, tháng, danh mục bằng Recharts",
+      "Nhắc việc định kỳ: tiền nhà, hóa đơn, trả nợ, bảo hiểm",
+      "Quản lý đồ dùng gia đình theo nhóm, cảnh báo hết hạn và cần mua thêm",
+      "Theo dõi giá sản phẩm, so với mức thấp nhất 90 ngày",
+      "Gói Free/Plus/Premium, tích hợp thanh toán PayOS với webhook xác minh chữ ký",
+      "Giao diện Bento 5 theme, sáng/tối, song ngữ Việt/Anh",
+      "Kiểm thử: JUnit 5 (BE) · Vitest (FE), chạy CI bằng GitHub Actions",
+    ],
+    img: "./images/finance-tracker/dashboard.webp",
+    video: "./videos/finance-tracker-demo.webm",
+    gallery: [
+      { src: "./images/finance-tracker/dashboard.webp", alt: "Trang chủ" },
+      { src: "./images/finance-tracker/ai-quick-entry.webp", alt: "Nhập nhanh bằng AI" },
+      { src: "./images/finance-tracker/analytics.webp", alt: "Phân tích" },
+      { src: "./images/finance-tracker/goals.webp", alt: "Mục tiêu" },
+      { src: "./images/finance-tracker/household.webp", alt: "Đồ dùng gia đình" },
+      { src: "./images/finance-tracker/price-tracker.webp", alt: "Theo dõi giá" },
+      { src: "./images/finance-tracker/reminders.webp", alt: "Nhắc việc" },
+      { src: "./images/finance-tracker/dark-mode.webp", alt: "Chế độ tối" },
+    ],
+    code: "https://github.com/diepAu13122001/finance-tracker",
+  },
+  {
     name: "Finance Tracker SaaS",
     overview:
       "Ứng dụng quản lý tài chính cá nhân với hệ thống 3 gói (Free/Plus/Premium), biểu đồ thu chi và plan gating bằng Spring AOP.",
@@ -101,7 +145,7 @@ const PROJECTS = [
     role: "Solo project",
     date: "03/2026 - 05/2026",
     skills: [
-      "React 18",
+      "React 19",
       "TypeScript",
       "Spring Boot 3",
       "PostgreSQL",
@@ -119,7 +163,8 @@ const PROJECTS = [
       "Unit tests: JUnit 5 + Mockito (BE) · Vitest (FE)",
     ],
     img: "./images/finance_tracker_v1.png",
-    demo: "https://finance-tracker-fe-rho.vercel.app",
+    demo: "https://youtu.be/Q93rZEAsXcY",
+    demoLabel: "Demo Video",
     code: "https://github.com/diepAu13122001/finance-tracker",
   },
   {
@@ -147,35 +192,6 @@ const PROJECTS = [
     img: "./images/profile_macaron.png",
     demo: "https://diepau13122001.github.io/Portfolio-macarons",
     code: "https://github.com/diepAu13122001/Portfolio-macarons",
-  },
-  {
-    name: "Finance Tracker V2 (In Progress)",
-    overview:
-      "V2 với Categories system, Financial Goals + Freedom Number planner, PayOS payment integration, và AI text-to-transaction.",
-    system: "Monolithic",
-    role: "Solo project",
-    date: "06/2026 — ongoing",
-    skills: [
-      "React 18",
-      "TypeScript",
-      "Spring Boot 3",
-      "Claude AI API",
-      "PayOS",
-      "PostgreSQL",
-      "Docker",
-      "GitHub Actions",
-    ],
-    features: [
-      "Categories system: phân loại chi tiêu tự động (Plus tier feature)",
-      "Financial Goals + Freedom Number planner cho tài chính dài hạn",
-      "PayOS integration cho Premium subscription (thanh toán tiền theo dõi)",
-      "AI text-to-transaction: nhập chi tiêu bằng tiếng Việt tự động phân loại",
-      "Improved UI/UX: dashboard tối ưu, quick-add transaction",
-      "Unit tests: JUnit 5 + Mockito (BE) · Vitest (FE)",
-    ],
-    img: "https://placehold.co/900x500/0d1b2a/ff748b?text=Finance+Tracker+V2",
-    demo: "https://finance-tracker-fe-rho.vercel.app",
-    code: "https://github.com/diepAu13122001/finance-tracker-be",
   },
   {
     name: "Workout Tracker",
@@ -255,8 +271,54 @@ renderPage(0);
 /* POPUP */
 const overlay = document.getElementById("popup-overlay");
 const closeBtn = document.getElementById("popup-close");
+const popupBox = document.getElementById("popup-box");
+const popupImg = document.getElementById("popup-img");
+const popupVideo = document.getElementById("popup-video");
+const popupThumbs = document.getElementById("popup-thumbs");
+
+function showMedia(item, thumb) {
+  popupVideo.pause();
+  popupVideo.classList.toggle("hide", !item.video);
+  popupImg.classList.toggle("hide", !!item.video);
+  if (!item.video) {
+    popupImg.src = item.src;
+    popupImg.alt = item.alt;
+  }
+  popupThumbs
+    .querySelectorAll("button")
+    .forEach((b) => b.classList.toggle("active", b === thumb));
+}
+
+/* Dự án có video/nhiều ảnh thì hiện dải thumbnail, còn lại chỉ hiện một ảnh */
+function renderMedia(proj) {
+  const items = [
+    ...(proj.video ? [{ video: true, src: proj.img, alt: "Video demo" }] : []),
+    ...(proj.gallery || [{ src: proj.img, alt: proj.name }]),
+  ];
+  const hasGallery = items.length > 1;
+  popupBox.classList.toggle("has-gallery", hasGallery);
+  popupThumbs.classList.toggle("hide", !hasGallery);
+  popupThumbs.innerHTML = "";
+  if (proj.video) {
+    popupVideo.poster = proj.img;
+    popupVideo.src = proj.video;
+  } else {
+    popupVideo.removeAttribute("src");
+  }
+  items.forEach((item) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.title = item.alt;
+    b.setAttribute("aria-label", item.alt);
+    b.innerHTML = `<img src="${item.src}" alt="" loading="lazy"/>${item.video ? '<i class="fa fa-play"></i>' : ""}`;
+    b.addEventListener("click", () => showMedia(item, b));
+    popupThumbs.appendChild(b);
+  });
+  showMedia(items[0], popupThumbs.firstChild);
+}
+
 function openPopup(proj) {
-  document.getElementById("popup-img").src = proj.img;
+  renderMedia(proj);
   document.getElementById("popup-title").textContent = proj.name;
   document.getElementById("popup-date").textContent = proj.date;
   document.getElementById("popup-overview").textContent = proj.overview;
@@ -271,11 +333,14 @@ function openPopup(proj) {
   const demoLink = document.getElementById("popup-demo");
   demoLink.style.display = proj.demo ? "inline-flex" : "none";
   if (proj.demo) demoLink.href = proj.demo;
+  document.getElementById("popup-demo-label").textContent =
+    proj.demoLabel || "Live Demo";
   document.getElementById("popup-code").href = proj.code;
   overlay.classList.remove("hide");
   document.body.style.overflow = "hidden";
 }
 function closePopup() {
+  popupVideo.pause();
   overlay.classList.add("hide");
   document.body.style.overflow = "";
 }
