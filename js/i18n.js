@@ -13,6 +13,9 @@ const VI = {
   "Find me on": "Tìm tôi tại",
   "Toggle dark mode": "Đổi sáng/tối",
   "Accent color": "Màu nhấn",
+  Close: "Đóng",
+  "Previous page": "Trang trước",
+  "Next page": "Trang sau",
 
   // Giới thiệu
   "Adaptable developer and mentor with a strong capacity for self-learning and cross-team collaboration. I'm passionate about deepening my technical and academic expertise, and I'm excited by the prospect of building my career in an international environment. Currently focused on developing full-stack skills while teaching and mentoring—both experiences that reinforce my commitment to mastering engineering fundamentals and contributing to technical communities.":
@@ -141,6 +144,11 @@ const VI = {
   "Project detail popup with video and image gallery": "Popup chi tiết dự án với video và bộ ảnh",
   "Contact form integrated with Web3Forms": "Form liên hệ tích hợp Web3Forms",
   "Deployed on GitHub Pages": "Triển khai trên GitHub Pages",
+
+  "Light theme": "Giao diện sáng",
+  "Vietnamese version, dark mode": "Bản tiếng Việt, chế độ tối",
+  "Experience and certification": "Kinh nghiệm và chứng chỉ",
+  "Mobile layout": "Giao diện điện thoại",
 
   // Workout
   "Workout tracker that suggests YouTube videos suited to weight-loss or muscle-gain goals.":

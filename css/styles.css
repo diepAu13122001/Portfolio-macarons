@@ -4,7 +4,7 @@
   --bg-dark: #0d1b2a;
   --tx-light: #0d1b2a;
   --tx-dark: #e8dfc8;
-  --disable: #888;
+  --disable: #6b6b66;
   --radius-m: 10px;
   --radius-l: 22px;
   --h1: 30px;
@@ -55,6 +55,7 @@ body.dark {
   --bg: var(--bg-dark);
   --text: var(--tx-dark);
   --rgb: 232, 223, 200;
+  --disable: #a3aab3;
   --btn-bg: #22374f;
   --btn-border: rgba(232, 223, 200, 0.28);
   --btn-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
@@ -554,7 +555,7 @@ main {
   grid-column: 4/12;
   overflow-y: scroll;
   height: 100vh;
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity;
   scrollbar-width: none;
 }
 
@@ -810,7 +811,7 @@ section {
   position: fixed;
   inset: 0;
   z-index: 900;
-  background: rgba(var(--rgb), 0.82);
+  background: rgba(13, 27, 42, 0.82);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -829,6 +830,15 @@ section {
   grid-template-columns: 1fr 1fr;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
   position: relative;
+}
+
+#popup-box:focus {
+  outline: none;
+}
+
+.project-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 #popup-close {
@@ -1296,7 +1306,7 @@ section {
   }
 
   section {
-    padding: 48px 34px;
+    padding: 48px 66px 48px 34px;
   }
 }
 
@@ -1304,10 +1314,17 @@ section {
 @media (max-width: 992px) {
   #sidebar {
     transform: translateX(-100%);
+    visibility: hidden;
+    height: 100dvh;
+    z-index: 700;
+    transition:
+      transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0.35s;
   }
 
   #sidebar.open {
     transform: translateX(0);
+    visibility: visible;
   }
 
   #menu-toggle {
@@ -1316,7 +1333,10 @@ section {
 
   main {
     grid-column: 1/-1;
-    height: 100vh;
+    height: calc(100vh - 54px);
+    height: calc(100dvh - 54px);
+    margin-top: 54px;
+    scroll-snap-type: none;
   }
 
   section {
@@ -1396,13 +1416,43 @@ section {
     grid-template-columns: 1fr;
   }
 
+  /* Màn nhỏ: cụm nút thành thanh ngang trên cùng để không che nội dung */
   #right-panel {
-    top: 8px;
+    top: 0;
+    left: 0;
+    height: 54px;
+    padding: 0 14px;
+    flex-direction: row;
+    align-items: center;
+    background: var(--bg);
+    border-bottom: 1px solid var(--btn-border);
+    transition: background 0.3s;
   }
 
-  .rpanel-btn {
+  .rpanel-btn,
+  .rpanel-btn:hover {
     width: 38px;
     height: 38px;
+    align-self: center;
+    border-radius: 50%;
+    border-right: 1px solid var(--btn-border);
+  }
+
+  #menu-toggle {
+    margin-right: auto;
+  }
+
+  #color-options {
+    top: calc(100% + 8px);
+    right: 0;
+    transform: translateY(-10px) scale(0.9);
+  }
+
+  #color-options::after {
+    top: -10px;
+    right: 0;
+    width: 100%;
+    height: 10px;
   }
 }
 

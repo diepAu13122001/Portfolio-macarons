@@ -5,7 +5,7 @@ window.addEventListener("load", () => {
     l.style.opacity = "0";
     startReveal();
     setTimeout(() => (l.style.display = "none"), 500);
-  }, 1400);
+  }, 400);
 });
 
 /* HIỆU ỨNG KHI LƯỚT: phần tử hiện dần khi vào khung nhìn, chạy lại khi lướt qua lần nữa */
@@ -234,7 +234,13 @@ const PROJECTS = [
       "Contact form integrated with Web3Forms",
       "Deployed on GitHub Pages",
     ],
-    img: "./images/profile_macaron.png",
+    img: "./images/portfolio/light.webp",
+    gallery: [
+      { src: "./images/portfolio/light.webp", alt: "Light theme" },
+      { src: "./images/portfolio/dark-vi.webp", alt: "Vietnamese version, dark mode" },
+      { src: "./images/portfolio/resume.webp", alt: "Experience and certification" },
+      { src: "./images/portfolio/mobile.webp", alt: "Mobile layout" },
+    ],
     demo: "https://diepau13122001.github.io/Portfolio-macarons",
     code: "https://github.com/diepAu13122001/Portfolio-macarons",
   },
@@ -252,7 +258,7 @@ const PROJECTS = [
       "Saves profile and progress to localStorage",
       "Exercise search and sorting algorithms",
     ],
-    img: "./images/workout.png",
+    img: "./images/workout.webp",
     demo: "https://diepAu13122001.github.io/Workout_Web",
     code: "https://github.com/diepAu13122001/Workout_Web",
   },
@@ -294,7 +300,15 @@ function renderPage(page) {
         <div class="card-name">${t(proj.name)}</div>
         <div class="card-desc">${t(proj.overview)}</div>
       </div>`;
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", t(proj.name));
     card.addEventListener("click", () => openPopup(proj));
+    card.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      openPopup(proj);
+    });
     listEl.appendChild(card);
   });
   addReveal("#project-list > .project-card", "zoom");
@@ -313,6 +327,8 @@ function goToPage(page) {
 prevBtn.addEventListener("click", () => goToPage(currentPage - 1));
 nextBtn.addEventListener("click", () => goToPage(currentPage + 1));
 renderPage(0);
+// Chỉ có một trang thì không cần nút phân trang
+document.querySelector(".pagination").classList.toggle("hide", totalPages < 2);
 
 /* POPUP */
 const overlay = document.getElementById("popup-overlay");
@@ -363,7 +379,9 @@ function renderMedia(proj) {
   showMedia(items[0], popupThumbs.firstChild);
 }
 
+let focusBeforePopup = null;
 function openPopup(proj) {
+  focusBeforePopup = document.activeElement;
   renderMedia(proj);
   document.getElementById("popup-title").textContent = t(proj.name);
   document.getElementById("popup-date").textContent = t(proj.date);
@@ -384,18 +402,43 @@ function openPopup(proj) {
   document.getElementById("popup-code").href = proj.code;
   overlay.classList.remove("hide");
   document.body.style.overflow = "hidden";
+  document.getElementById("popup-right").scrollTop = 0;
+  popupBox.scrollTop = 0;
+  popupBox.focus();
 }
 function closePopup() {
+  if (overlay.classList.contains("hide")) return;
   popupVideo.pause();
   overlay.classList.add("hide");
   document.body.style.overflow = "";
+  focusBeforePopup?.focus({ preventScroll: true });
 }
 closeBtn.addEventListener("click", closePopup);
 overlay.addEventListener("click", (e) => {
   if (e.target === overlay) closePopup();
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closePopup();
+  if (e.key === "Escape") {
+    closePopup();
+    sidebar.classList.remove("open");
+    colorPicker.classList.remove("open");
+  }
+  // Giữ phím Tab trong popup khi đang mở
+  if (e.key === "Tab" && !overlay.classList.contains("hide")) {
+    const items = [...popupBox.querySelectorAll("button, a, video")].filter(
+      (el) => el.offsetParent,
+    );
+    const first = items[0];
+    const last = items[items.length - 1];
+    const now = document.activeElement;
+    if (e.shiftKey && (now === first || now === popupBox)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && now === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
 });
 
 /* CONTACT: chỉ báo khi form hợp lệ và thật sự được gửi */

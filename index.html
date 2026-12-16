@@ -5,6 +5,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Diep Au — Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Au Ngoc Diep, full-stack developer (Java, Spring Boot, React, TypeScript) and coding mentor in Ho Chi Minh City." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Diep Au — Full-Stack Developer" />
+  <meta property="og:description" content="Java, Spring Boot, React and TypeScript projects by Au Ngoc Diep." />
+  <meta property="og:url" content="https://diepau13122001.github.io/Portfolio-macarons/" />
+  <meta property="og:image" content="https://diepau13122001.github.io/Portfolio-macarons/images/portfolio/cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="shortcut icon" href="./images/icon.png" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +36,7 @@
 
   <!-- POPUP -->
   <div id="popup-overlay" class="hide">
-    <div id="popup-box">
+    <div id="popup-box" role="dialog" aria-modal="true" aria-labelledby="popup-title" tabindex="-1">
       <div id="popup-left">
         <div id="popup-stage">
           <img id="popup-img" src="" alt="" />
@@ -38,7 +45,7 @@
         <div id="popup-thumbs" class="hide"></div>
       </div>
       <div id="popup-right">
-        <button id="popup-close"><i class="fa fa-times"></i></button>
+        <button id="popup-close" aria-label="Close"><i class="fa fa-times"></i></button>
         <div id="popup-title">—</div>
         <div id="popup-date" class="mono">—</div>
         <div class="popup-section">
@@ -77,7 +84,7 @@
   <aside id="sidebar">
     <div class="logo">D.A.</div>
     <div class="sidebar-tagline">
-      <div class="tname">Âu Ngọc Diệp</div>
+      <div class="tname" role="heading" aria-level="1">Âu Ngọc Diệp</div>
       <div class="trole">Full-Stack Developer</div>
     </div>
     <nav>
@@ -92,10 +99,10 @@
     <div class="sidebar-social">
       <div class="slabel">Find me on</div>
       <div class="icons">
-        <a href="https://github.com/diepAu13122001" target="_blank"><i class="fa-brands fa-github"></i></a>
+        <a href="https://github.com/diepAu13122001" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         <a href="https://www.linkedin.com/in/diepau13122001/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="mailto:diepau1312@gmail.com"><i class="fa-solid fa-envelope"></i></a>
-        <a href="tel:+84764699015"><i class="fa-solid fa-phone"></i></a>
+        <a href="mailto:diepau1312@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="tel:+84764699015" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
       </div>
     </div>
   </aside>
@@ -127,7 +134,7 @@
     <!-- ABOUT -->
     <section id="about">
       <div class="section-header">
-        <div class="h1">About me <span>/ 01</span></div>
+        <div class="h1" role="heading" aria-level="2">About me <span>/ 01</span></div>
         <span class="accent-line"></span>
       </div>
       <div class="about-grid">
@@ -203,7 +210,7 @@
     <!-- SKILLS -->
     <section id="skills">
       <div class="section-header">
-        <div class="h1">Skills &amp; Tools <span>/ 02</span></div>
+        <div class="h1" role="heading" aria-level="2">Skills &amp; Tools <span>/ 02</span></div>
         <span class="accent-line"></span>
       </div>
       <div class="skill-grid">
@@ -280,15 +287,15 @@
     <!-- PROJECTS -->
     <section id="projects">
       <div class="section-header">
-        <div class="h1">Projects <span>/ 03</span></div>
+        <div class="h1" role="heading" aria-level="2">Projects <span>/ 03</span></div>
         <span class="accent-line"></span>
       </div>
       <div id="project-list"></div>
       <div class="pagination">
-        <button class="page-btn" id="prev-btn" disabled><i class="fa fa-chevron-left"
+        <button class="page-btn" id="prev-btn" aria-label="Previous page" disabled><i class="fa fa-chevron-left"
             style="font-size:11px;"></i></button>
         <div id="page-dots" style="display:flex;gap:6px;align-items:center;"></div>
-        <button class="page-btn" id="next-btn"><i class="fa fa-chevron-right" style="font-size:11px;"></i></button>
+        <button class="page-btn" id="next-btn" aria-label="Next page"><i class="fa fa-chevron-right" style="font-size:11px;"></i></button>
         <span class="page-info" id="page-info"></span>
       </div>
     </section>
@@ -296,7 +303,7 @@
     <!-- RESUME -->
     <section id="resume">
       <div class="section-header">
-        <div class="h1">My Journey <span>/ 04</span></div>
+        <div class="h1" role="heading" aria-level="2">My Journey <span>/ 04</span></div>
         <span class="accent-line"></span>
       </div>
       <div class="resume-grid">
@@ -344,7 +351,7 @@
     <!-- CONTACT -->
     <section id="contact">
       <div class="section-header">
-        <div class="h1">Contact <span>/ 05</span></div>
+        <div class="h1" role="heading" aria-level="2">Contact <span>/ 05</span></div>
         <span class="accent-line"></span>
         <div class="p muted" style="margin-top:10px;">Got a project in mind? Let's talk.</div>
       </div>
