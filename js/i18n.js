@@ -130,13 +130,17 @@ const VI = {
     "API tổng hợp và biểu đồ: lọc theo tháng/quý/năm, hiển thị bằng Recharts",
 
   // Portfolio
-  "Portfolio site introducing myself, my skills and projects — built with Spring Boot + Thymeleaf.":
-    "Web portfolio giới thiệu bản thân, kỹ năng và dự án — xây dựng bằng Spring Boot + Thymeleaf.",
+  "Portfolio site introducing myself, my skills and projects — built with plain HTML, CSS and JavaScript.":
+    "Web portfolio giới thiệu bản thân, kỹ năng và dự án — xây dựng bằng HTML, CSS và JavaScript thuần.",
+  "Static site": "Trang web tĩnh",
   "Responsive design: desktop + mobile": "Giao diện responsive: máy tính + điện thoại",
   "Dark / Light mode + accent color picker": "Chế độ sáng/tối + chọn màu nhấn",
-  "Project detail popup with image carousel": "Popup chi tiết dự án với carousel ảnh",
+  "Vietnamese / English language switch": "Chuyển đổi tiếng Việt / tiếng Anh",
+  "Scroll animations that respect the reduced-motion setting":
+    "Hiệu ứng khi lướt, tự tắt khi máy bật chế độ giảm chuyển động",
+  "Project detail popup with video and image gallery": "Popup chi tiết dự án với video và bộ ảnh",
   "Contact form integrated with Web3Forms": "Form liên hệ tích hợp Web3Forms",
-  "Deployed on Render": "Triển khai trên Render",
+  "Deployed on GitHub Pages": "Triển khai trên GitHub Pages",
 
   // Workout
   "Workout tracker that suggests YouTube videos suited to weight-loss or muscle-gain goals.":
